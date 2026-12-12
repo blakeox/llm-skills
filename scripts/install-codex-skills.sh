@@ -2,11 +2,13 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
-TARGET_DIR="${1:-$HOME/.codex/skills}"
+bundled_args=()
+if [[ $# -gt 0 && "$1" != --* ]]; then
+    bundled_args=(--dest "$1")
+    shift
+else
+    bundled_args=(--legacy-dir "${CODEX_HOME:-$HOME/.codex}/skills")
+fi
 
-python3 "$REPO_DIR/scripts/validate-skill-bench.py"
-python3 "$SCRIPT_DIR/sync-codex-skills.py" --dest "$TARGET_DIR"
-
-echo
-echo "Restart Codex so the installed skills are loaded."
+python3 "$SCRIPT_DIR/validate-skill-bench.py"
+python3 "$SCRIPT_DIR/sync-codex-skills.py" "${bundled_args[@]}" "$@"

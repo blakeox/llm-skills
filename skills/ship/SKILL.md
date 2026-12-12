@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Evidence-based pre-flight release gate that passes or blocks a branch or pull request. Use immediately before merge, deployment, or release to verify branch state, debug residue, secrets, tests, CI, review hygiene, migrations, observability, rollback readiness, and explicit ownership of remaining risk.
+description: Evaluate a general release or merge gate. Use immediately before merge, release, or deployment to assess verification, blockers, and signoff.
 user-invocable: true
 argument-hint: "[branch name or PR number]"
 ---

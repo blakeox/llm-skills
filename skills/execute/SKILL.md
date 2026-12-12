@@ -1,6 +1,6 @@
 ---
 name: execute
-description: Implement settled work with the smallest correct production-grade change. Use when Codex must turn review findings, an engineering plan, a feature specification, a bug report, or a direct change request into code and tests without widening scope or gold-plating.
+description: Implement an agreed change and verify it. Use when turning a settled plan, bug report, review finding, or direct implementation request into working code.
 user-invocable: true
 argument-hint: "<target> — a review output, plan, feature spec, or finding list"
 ---

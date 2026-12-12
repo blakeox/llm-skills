@@ -1,6 +1,6 @@
 ---
 name: retro
-description: Evidence-backed engineering retrospective grounded in delivery artifacts. Use when reviewing a week, sprint, release, or other period to identify what shipped, where system flow stalled, how review and change load were distributed, and which process changes are justified. Do not use commit volume, LOC, or working hours as individual performance evidence.
+description: Conduct a delivery retrospective. Use after a sprint, release, or other work period to identify process bottlenecks and evidence-backed improvements.
 user-invocable: true
 argument-hint: "[time range, e.g. 'last week', 'last 2 weeks', 'march']"
 ---

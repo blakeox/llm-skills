@@ -1,6 +1,6 @@
 ---
 name: platform-ship
-description: Evidence-based provider release gate for Apple, AWS, Azure, Cloudflare, Google Cloud, Supabase, and Vercel. Use immediately before a platform deployment, App Store submission, production promotion, or provider configuration change to verify identity, environment, runtime configuration, rollout, observability, and rollback using the matching provider reference.
+description: Verify readiness for a provider release. Use when deploying or submitting to Apple, AWS, Azure, Cloudflare, Google Cloud, Supabase, or Vercel.
 user-invocable: true
 argument-hint: "[provider and release target]"
 ---

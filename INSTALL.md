@@ -138,7 +138,40 @@ cd ~/Documents/GitHub/llm-skills
 ./scripts/verify-codex-skills.sh
 ```
 
-This validates the source bench and renders repository-owned Codex-native copies into `~/.codex/skills/`. It normalizes frontmatter, converts cross-tool skill invocations to `$skill`, generates `agents/openai.yaml`, and refuses to overwrite unowned directories. Restart Codex to pick them up.
+The installer validates the source bench and renders repository-owned copies into `~/.agents/skills/`, the current Codex user skill directory. It converts skill invocations to `$skill`, generates optional picker metadata, and protects existing unowned directories. Open a fresh session and use the skill picker to verify discovery.
+
+### Migrate a previous Codex install
+
+From the checkout that installed the original bundle, run:
+
+```bash
+./scripts/install-codex.sh --migrate-legacy
+./scripts/verify-codex-skills.sh
+```
+
+The installer recognizes copies and symlinks owned by this checkout in `${CODEX_HOME:-$HOME/.codex}/skills`. After installing the new copies, it moves the recognized legacy entries to the printed backup directory outside the skill search path. Entries from another checkout or source stay in place. For rollback, move the newly installed bundle directories out of `~/.agents/skills/` and return the archived entries to their original skills directory.
+
+To install into a specific project's trusted checkout, pass its skill directory to both scripts:
+
+```bash
+./scripts/install-codex-skills.sh /path/to/project/.agents/skills
+./scripts/verify-codex-skills.sh /path/to/project/.agents/skills
+```
+
+Prefer a single copy of each skill name across user and project scopes. See [Codex skill locations](https://learn.chatgpt.com/docs/build-skills).
+
+### Codex CLI and configuration
+
+Use the [stable Codex CLI](https://github.com/openai/codex/releases/latest) and update it through the package manager that installed it. For an npm install, run `npm install -g @openai/codex@latest` and confirm the executable with `command -v codex` and `codex --version`.
+
+For an interactive workstation, a good default in the top-level section of `~/.codex/config.toml` is:
+
+```toml
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+```
+
+These settings allow normal repository edits and allow you to review requests for writes outside the workspace. Edit the existing keys in place. Keep provider credentials and local MCP settings out of repository config. Use a trusted project's `.codex/config.toml` for project-specific overrides and keep its `AGENTS.md` focused on repository-specific commands and boundaries. The markdown in `codex/agents/` is reference material. Native custom agents use TOML definitions in `.codex/agents/` or `~/.codex/agents/`. See [Codex configuration](https://learn.chatgpt.com/docs/config-file/config-basic) and [subagents](https://developers.openai.com/codex/subagents).
 
 ### Provider skill migration
 
@@ -175,7 +208,7 @@ ls ~/.openclaw/skills
 # Raw skills load via extraDirs — check with /acp doctor or gateway logs
 
 # Codex
-ls ~/.codex/skills
+ls ~/.agents/skills
 ```
 
 ## Notes

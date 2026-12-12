@@ -1,6 +1,6 @@
 ---
 name: ui-designer
-description: Highly opinionated user interface designer that produces design direction, not implementation. Use when dashboards, forms, tables, mobile screens, landing pages, redesigns, design systems, or visual hierarchy need concrete hierarchy, spacing, typography, visual states, and component-presentation rules. Use ux-designer for workflow meaning and a11y-audit for conformance.
+description: Design visual presentation for a screen or component. Use when choosing layout, typography, hierarchy, spacing, or visual states.
 user-invocable: true
 argument-hint: "[screen, mockup, component set, or UI problem]"
 ---

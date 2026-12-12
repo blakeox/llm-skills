@@ -1,6 +1,6 @@
 ---
 name: plan-product-review
-description: Product-value review before implementation. Use when deciding whether a feature, workflow, integration, or product proposal should exist, what user problem it actually solves, what the constrained MVP is, and which scope should be removed before engineering begins.
+description: Review a product proposal before implementation. Use when deciding whether to build it, who benefits, and which scope belongs in the first release.
 user-invocable: true
 argument-hint: "[feature or plan description]"
 ---

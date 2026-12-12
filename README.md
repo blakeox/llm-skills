@@ -3,7 +3,7 @@
 Public home for Blake Oxford's open-source workflow and review skills.
 
 <!-- BEGIN generated:bundle-version -->
-Current bundle version: `0.10.0`
+Current bundle version: `0.11.0`
 <!-- END generated:bundle-version -->
 
 A cross-platform specialist bench for AI coding agents. Same skills, same routing, four platforms:
@@ -11,7 +11,7 @@ A cross-platform specialist bench for AI coding agents. Same skills, same routin
 - **GitHub Copilot** — `.github/agents/` + `~/.copilot/skills/`
 - **Claude Code** — `claude/agents/` (with `skills:` frontmatter) + `~/.claude/skills/`
 - **OpenClaw** — `openclaw/skills/` (agent-as-skills) + `extraDirs` (live reference)
-- **Codex** — rendered, repository-owned copies in `~/.codex/skills/`
+- **Codex** — rendered, repository-owned copies in `~/.agents/skills/`
 
 One orchestrator routes to specialists. Specialists compose skills. Skills are the shared vocabulary.
 
@@ -385,7 +385,7 @@ Then run the installer for your platform:
 
 The Codex installer validates the source bench, renders Codex-native frontmatter and `$skill` invocations, generates UI metadata, and refuses to overwrite unowned skill directories.
 
-See [INSTALL.md](INSTALL.md) for detailed setup including OpenClaw ACP bridge configuration.
+See [INSTALL.md](INSTALL.md) for legacy Codex migration, project-scoped installs, and OpenClaw ACP bridge configuration.
 
 ## Update later
 

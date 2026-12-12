@@ -1,6 +1,6 @@
 ---
 name: parallel-review
-description: Orchestrate multiple specialist reviews against one target and synthesize a prioritized, deduplicated verdict. Use when a pre-merge review, deep audit, project-health check, post-incident review, test overhaul, design audit, or operational-risk review genuinely needs several independent review skills or subagents.
+description: Coordinate independent specialist reviews. Use when a deep audit requests several review perspectives that can run separately and produce one verdict.
 user-invocable: true
 argument-hint: "<mode> <target> — modes: pre-merge | deep-audit | health | post-incident | test | design | operational-risk"
 ---

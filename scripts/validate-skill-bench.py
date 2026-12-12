@@ -107,8 +107,8 @@ def main() -> int:
         description = fields.get("description", "")
         if not description or not any(trigger in description for trigger in ("Use when", "Use immediately", "Use after", "Use for")):
             problems.append(f"{path}: description must state when to use the skill")
-        if len(description) > 1024 or "<" in description or ">" in description:
-            problems.append(f"{path}: description violates Codex constraints")
+        if len(description) > 200 or "<" in description or ">" in description:
+            problems.append(f"{path}: description exceeds the 200-character bench limit or contains angle brackets")
         source = path.read_text(encoding="utf-8")
         lines = len(source.splitlines())
         total_lines += lines

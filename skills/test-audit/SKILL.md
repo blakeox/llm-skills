@@ -1,6 +1,6 @@
 ---
 name: test-audit
-description: Zero-assumption test-suite audit focused on real confidence rather than coverage percentage. Use when reviewing test directories, individual suites, CI behavior, flaky tests, mock-heavy tests, or an application's full verification strategy to find false confidence and uncovered critical paths.
+description: Assess whether a test suite gives real confidence. Use when auditing coverage gaps, flaky tests, CI incentives, or mock-heavy verification.
 user-invocable: true
 argument-hint: "[test directory, specific test files, or 'full suite']"
 ---

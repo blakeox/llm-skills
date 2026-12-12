@@ -1,6 +1,6 @@
 ---
 name: reliability-review
-description: Evidence-backed reliability and operability review for services, distributed workflows, queues, scheduled jobs, integrations, and critical user paths. Use when evaluating timeouts, retries, backpressure, partial failure, degradation, alerting, recovery, capacity limits, or silent data and processing failures under real production conditions.
+description: Review production failure handling. Use when evaluating timeouts, retries, backpressure, partial failures, alerts, recovery, or capacity.
 user-invocable: true
 argument-hint: "[service, job, workflow, incident-prone path, or architecture area]"
 ---

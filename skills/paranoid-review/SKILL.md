@@ -1,6 +1,6 @@
 ---
 name: paranoid-review
-description: Paranoid staff-engineer code review for production risk that ordinary CI misses. Use when reviewing a branch, pull request, diff, or critical files for correctness, edge cases, concurrency, data loss, security, rollback risk, silent failures, and operational blast radius before merge.
+description: Review a change for production correctness. Use when assessing a branch or diff for regressions, race conditions, silent failures, or data loss before merge.
 user-invocable: true
 argument-hint: "[branch, PR, or files to review]"
 ---

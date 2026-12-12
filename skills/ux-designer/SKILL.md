@@ -1,6 +1,6 @@
 ---
 name: ux-designer
-description: Highly opinionated user experience designer that produces workflow direction, not implementation. Use when onboarding, checkout, dashboards, forms, navigation, information architecture, state meaning, recovery, or feature flows need less friction and clearer time-to-value. Use ui-designer for visual presentation and a11y-audit for conformance.
+description: Design how people move through a workflow. Use when improving onboarding, navigation, checkout, information architecture, or error recovery.
 user-invocable: true
 argument-hint: "[feature, workflow, screen set, or UX problem]"
 ---

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import fcntl
 import json
 import re
 import shutil
@@ -57,8 +58,8 @@ def parse_skill(path: Path) -> tuple[dict[str, str], str]:
     if len(metadata["name"]) > 64:
         raise ValueError(f"{path}: skill name exceeds 64 characters")
     description = metadata["description"]
-    if len(description) > 1024 or "<" in description or ">" in description:
-        raise ValueError(f"{path}: description violates Codex length or character constraints")
+    if len(description) > 200 or "<" in description or ">" in description:
+        raise ValueError(f"{path}: description must be at most 200 characters and contain no angle brackets")
     if not any(phrase in description for phrase in ("Use when", "Use immediately", "Use after", "Use for")):
         raise ValueError(f"{path}: description must state when to use the skill")
     return metadata, match.group("body")
@@ -253,7 +254,7 @@ def file_map(root: Path) -> dict[str, bytes]:
 
 
 def verify(expected: Path, target: Path) -> list[str]:
-    if not target.is_dir() or target.is_symlink():
+    if target.is_symlink() or not target.is_dir():
         return [f"MISSING: {target}"]
     expected_files = file_map(expected)
     target_files = file_map(target)
@@ -273,42 +274,39 @@ def install(staged: Path, target: Path, source_root: Path, skill: str) -> None:
         if target.is_symlink():
             if repository_symlink_group(target, source_root) != "skills":
                 raise ValueError(f"Refusing to overwrite unowned destination: {target}")
-            target.unlink()
-            staged.rename(target)
-            return
-        if not owned_target(target, source_root, skill):
+        elif not owned_target(target, source_root, skill):
             raise ValueError(f"Refusing to overwrite unowned destination: {target}")
-        backup = target.with_name(f".{target.name}.previous")
-        if backup.exists():
-            shutil.rmtree(backup)
+        backup = staged.parent / f".{target.name}.previous"
         target.rename(backup)
         try:
             staged.rename(target)
         except Exception:
             backup.rename(target)
             raise
-        shutil.rmtree(backup)
     else:
         staged.rename(target)
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Render shared LLM skills into Codex-compatible copies.")
-    parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parent.parent)
-    parser.add_argument("--dest", type=Path, default=Path.home() / ".codex" / "skills")
-    parser.add_argument("--check", action="store_true", help="Verify installed copies without changing them.")
-    args = parser.parse_args()
-
-    source_root = args.source.resolve()
-    destination = args.dest.expanduser().resolve()
-    destination.mkdir(parents=True, exist_ok=True)
+def sync(
+    source_root: Path, destination: Path, check: bool, legacy: Path | None, migrate: bool
+) -> int:
     skills = load_manifest(source_root)
     active_skills = set(skills)
     skill_names = {skill for skill in skills if skill != "_house-style"}
     failures: list[str] = []
     retired_targets = retired_owned_targets(destination, source_root, active_skills)
+    legacy_targets = []
+    if legacy and legacy.is_dir():
+        legacy_targets = retired_owned_targets(legacy, source_root, set())
+    if legacy_targets and not migrate:
+        print(
+            f"ERROR: Found {len(legacy_targets)} repository-owned entries in {legacy}. "
+            "Rerun the user installer with --migrate-legacy.",
+            file=sys.stderr,
+        )
+        return 1
 
-    if not args.check:
+    if not check:
         collisions = [
             destination / skill
             for skill in skills
@@ -321,7 +319,9 @@ def main() -> int:
     else:
         failures.extend(f"STALE: retired repository-owned skill {target}" for target in retired_targets)
 
-    with tempfile.TemporaryDirectory(prefix="llm-skills-codex-") as temporary:
+    with tempfile.TemporaryDirectory(
+        prefix=".llm-skills-codex-", dir=None if check else destination
+    ) as temporary:
         staging_root = Path(temporary)
         staged_skills: dict[str, Path] = {}
         for skill in skills:
@@ -334,7 +334,7 @@ def main() -> int:
             for skill, staged in staged_skills.items():
                 target = destination / skill
                 try:
-                    if args.check:
+                    if check:
                         failures.extend(verify(staged, target))
                     else:
                         install(staged, target, source_root, skill)
@@ -342,7 +342,7 @@ def main() -> int:
                 except (OSError, ValueError) as error:
                     failures.append(f"ERROR: {error}")
 
-        if not args.check and not failures:
+        if not check and not failures:
             for target in retired_targets:
                 if target.is_symlink():
                     target.unlink()
@@ -353,9 +353,46 @@ def main() -> int:
     if failures:
         print("\n".join(failures), file=sys.stderr)
         return 1
-    action = "Verification" if args.check else "Installation"
+    if legacy_targets:
+        # Keep old copies outside Codex's search paths and preserve every file for rollback.
+        backup = Path(tempfile.mkdtemp(prefix="llm-skills-backup-", dir=legacy.parent))
+        print(f"Legacy backup: {backup}", flush=True)
+        for target in legacy_targets:
+            target.rename(backup / target.name)
+    action = "Verification" if check else "Installation"
     print(f"{action} passed for {len(skills) - 1} Codex skills plus shared house style.")
     return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Render shared LLM skills into Codex-compatible copies.")
+    parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parent.parent)
+    parser.add_argument("--dest", type=Path, default=Path.home() / ".agents" / "skills")
+    parser.add_argument("--legacy-dir", type=Path, help="Check a previous installation for duplicates.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--migrate-legacy", action="store_true", help="Back up owned legacy copies.")
+    mode.add_argument("--check", action="store_true", help="Verify installed copies without changing them.")
+    args = parser.parse_args()
+
+    source_root = args.source.resolve()
+    destination = args.dest.expanduser().resolve()
+    legacy = args.legacy_dir.expanduser().resolve() if args.legacy_dir else None
+    if args.migrate_legacy and legacy is None:
+        parser.error("--migrate-legacy requires --legacy-dir")
+    if legacy and (legacy == destination or legacy in destination.parents or destination in legacy.parents):
+        parser.error("Legacy and destination directories must be separate.")
+    try:
+        if args.check:
+            if not destination.is_dir():
+                raise ValueError(f"Missing destination: {destination}")
+            return sync(source_root, destination, True, legacy, False)
+        destination.mkdir(parents=True, exist_ok=True)
+        with (destination / ".llm-skills.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            return sync(source_root, destination, False, legacy, args.migrate_legacy)
+    except (OSError, ValueError) as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":
