@@ -1,6 +1,6 @@
 ---
 name: dep-audit
-description: Zero-assumption dependency audit. Use when reviewing a manifest, lockfile, proposed package, or dependency portfolio for vulnerabilities, maintenance status, license risk, bus factor, bundle or runtime cost, upgrade exposure, and whether each dependency should exist at all.
+description: Audit dependency necessity and risk. Use when reviewing a package, manifest, or lockfile for maintenance, licensing, vulnerabilities, or upgrade cost.
 user-invocable: true
 argument-hint: "[package.json, requirements.txt, or specific dependency]"
 ---

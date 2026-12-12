@@ -1,6 +1,6 @@
 ---
 name: section-review
-description: First-principles review of a named codebase or product section, calibrated to project stage. Use when a module, service, workflow, page, subsystem, or architecture area needs an evidence-backed general quality assessment and no narrower specialist skill owns the primary question. Route API, test, UX, accessibility, dependency, or release-readiness work to the dedicated skill first.
+description: Assess a named subsystem or product area. Use when reviewing overall quality and no narrower API, test, accessibility, or release skill fits.
 user-invocable: true
 argument-hint: "[section name]"
 ---

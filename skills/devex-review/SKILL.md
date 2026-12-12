@@ -1,6 +1,6 @@
 ---
 name: devex-review
-description: Zero-assumption developer-experience audit. Use when testing an API, CLI, SDK, documentation set, or developer platform as a real consumer to measure time-to-first-working-result, find dead ends, and expose setup, authentication, documentation, and error-message friction. Use onboarding-audit instead for repository clone-to-first-change setup.
+description: Evaluate a working developer interface. Use when trying an API, CLI, SDK, or docs as a consumer to find friction from setup to first success.
 user-invocable: true
 argument-hint: "[docs URL, API, CLI, SDK, platform, or developer flow]"
 ---

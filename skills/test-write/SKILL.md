@@ -1,6 +1,6 @@
 ---
 name: test-write
-description: Write missing high-signal tests that verify behavior and catch realistic bugs. Use when given source files, functions, review findings, regressions, acceptance criteria, or coverage gaps that require focused unit, integration, contract, or end-to-end tests, especially for failure and boundary paths.
+description: Write focused tests for observable behavior. Use when a regression, acceptance criterion, or uncovered failure path calls for a new test.
 user-invocable: true
 argument-hint: "<target> — files, functions, findings, or 'coverage gaps'"
 ---

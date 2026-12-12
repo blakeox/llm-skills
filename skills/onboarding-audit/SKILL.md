@@ -1,6 +1,6 @@
 ---
 name: onboarding-audit
-description: Zero-knowledge repository onboarding audit. Use when testing whether a new developer can clone, configure, understand, run, test, and safely change a project without tribal knowledge, undocumented credentials, external searches, or hidden setup steps.
+description: Audit the path from a fresh checkout to a first safe code change. Use when checking repository setup, prerequisites, local tests, or contributor instructions.
 user-invocable: true
 argument-hint: "[repo path or URL]"
 ---

@@ -1,6 +1,6 @@
 ---
 name: test-fix
-description: Diagnose and fix broken, flaky, or failing tests without weakening assertions or hiding failures behind retries. Use when given failing test files, CI output, intermittent failures, or a suspected test regression and when Codex must determine whether the product code, test, fixture, environment, or timing assumption is wrong.
+description: Diagnose and fix failing or flaky tests. Use when CI or local test evidence points to a product, test, fixture, environment, or timing issue.
 user-invocable: true
 argument-hint: "[failing test files, error output, or 'flaky tests']"
 ---

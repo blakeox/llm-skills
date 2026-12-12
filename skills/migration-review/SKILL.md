@@ -1,6 +1,6 @@
 ---
 name: migration-review
-description: Evidence-backed transition review for database schemas, stored data, APIs, events, queues, files, and cross-service contracts. Use when a change requires staged rollout, backfill, mixed-version operation, expand-contract sequencing, compatibility validation, data preservation, rollback, or forward recovery while systems remain live.
+description: Review compatibility and recovery during a live transition. Use when planning or reviewing schema, data, API, or event migrations, backfills, or cutovers.
 user-invocable: true
 argument-hint: "[migration plan, schema change, backfill, API transition, or rollout diff]"
 ---

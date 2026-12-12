@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0 — Codex discovery and skill routing
+
+- Install Codex user skills under `~/.agents/skills/` and support explicit project-scoped destinations.
+- Back up repository-owned legacy copies with `--migrate-legacy` and verify installs without modifying the destination.
+- Shorten all 25 skill descriptions and enforce a 200-character budget in the bench validator.
+- Clarify defensive security review and document the CLI upgrade and workstation configuration paths.
+
 ## 0.10.0 — Skill bench consolidation and hardening
 
 ### Consolidated provider release skills

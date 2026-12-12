@@ -1,6 +1,6 @@
 ---
 name: api-review
-description: Zero-assumption API design review from the consumer's perspective. Use when reviewing API routes, controller code, SDK contracts, or an OpenAPI specification for usability, error shapes, authentication, pagination, versioning, idempotency, compatibility, and rate limiting.
+description: Review API contracts from the consumer side. Use when assessing routes, OpenAPI, SDK interfaces, errors, pagination, compatibility, or idempotency.
 user-invocable: true
 argument-hint: "[API routes, controller files, or OpenAPI spec]"
 ---

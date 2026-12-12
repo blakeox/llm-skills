@@ -1,6 +1,6 @@
 ---
 name: postmortem
-description: Evidence-backed, blameless incident postmortem. Use after an outage, security event, failed deployment, data incident, or material near miss to reconstruct the timeline from git, deploys, metrics, and logs; identify technical and control failures; and define owned corrective actions.
+description: Write a blameless incident postmortem. Use after an outage, failed deployment, data incident, or near miss to establish causes and corrective actions.
 user-invocable: true
 argument-hint: "[incident description, PR, or commit]"
 ---

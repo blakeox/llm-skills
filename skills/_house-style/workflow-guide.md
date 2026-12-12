@@ -134,7 +134,7 @@ Skills are more powerful in sequence:
 - **UX review → UI review → A11y audit** — flows, then visuals, then compliance
 - **Parallel review design → Execute fix** — find all frontend issues, then fix them
 - **A11y audit → Execute fix → Ship** — accessibility compliance before shipping
-- **Security review → Test write → Execute fix** — prove the exploit path, preserve it as a regression, then correct it
+- **Security review → Test write → Execute fix** — identify the failed control, add a harmless regression test for its expected behavior, and verify the fix
 - **Migration review → Platform ship** — settle coexistence and recovery before provider promotion
 - **Reliability review → Platform ship** — prove failure controls before release evidence is accepted
 

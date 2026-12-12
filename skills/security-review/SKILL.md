@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: Evidence-backed security review that traces concrete exploit and abuse paths across trust boundaries. Use when reviewing authentication, authorization, admin actions, uploads, parsers, webhooks, secrets, sensitive data, exposed APIs, background jobs, or other surfaces where an attacker or careless operator could gain access, escalate privilege, alter data, or cause material harm.
+description: Review security controls and trust boundaries. Use when assessing authentication, authorization, tenant isolation, exposed inputs, or sensitive data.
 user-invocable: true
 argument-hint: "[branch, files, endpoint, workflow, or trust boundary]"
 ---
@@ -9,15 +9,15 @@ Read `../_house-style/house-style.md`, `../_house-style/finding-contract.md`, an
 
 ## Boundary
 
-Own security reachability, exploitability, trust boundaries, and abuse resistance. Use `/api-review` for consumer-facing contract quality, `/dep-audit` for dependency portfolio health, and `/paranoid-review` for broad production correctness.
+Own defensive security review of reachable code and the controls that protect it. Use `/api-review` for consumer-facing contract quality, `/dep-audit` for dependency portfolio health, and `/paranoid-review` for broad production correctness.
 
-Remain read-only unless the user explicitly requests fixes. Never probe a live or external target without authorization for that exact active test.
+Remain read-only unless the user explicitly requests fixes. Use code, configuration, and existing evidence. For verification, assert that a control rejects an unauthorized action with a harmless local fixture.
 
 ## Review procedure
 
 1. Lock the target, revision, environment, and evidence scope.
 2. Map identities, roles, entry points, assets, data classifications, privilege transitions, and external dependencies.
-3. Trace realistic attack paths from reachable input to protected action or asset.
+3. Trace data and authority from reachable inputs to protected actions or assets.
 4. Check existing controls and whether they operate at the correct boundary.
 5. Seek evidence that disproves each suspected path before reporting it.
 6. Use safe static analysis or local fixtures by default. Mark runtime exploitability `Not verified` when active proof is unsafe or unavailable.
@@ -44,11 +44,11 @@ Actors, entry points, assets, privilege transitions, and assumptions.
 
 ### Confirmed findings
 
-Order by severity. Include the full shared finding contract and an attack sequence for each material issue.
+Order by severity. Include the affected component, failed control, impact, and recommended repair. Cite source locations.
 
 ### Unconfirmed hypotheses
 
-State missing evidence and the smallest safe proof step. Do not promote hypotheses into findings.
+State missing evidence and a safe control check. Do not promote hypotheses into findings.
 
 ### Control strengths
 

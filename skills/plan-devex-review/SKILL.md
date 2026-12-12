@@ -1,6 +1,6 @@
 ---
 name: plan-devex-review
-description: Developer-experience plan review before implementation. Use when stress-testing a proposed API, CLI, SDK, documentation flow, authentication model, setup path, or developer tool for time-to-first-working-result, integration friction, support burden, and preventable dead ends.
+description: Review a developer experience proposal. Use when assessing a planned API, CLI, SDK, documentation flow, or setup path before it is built.
 user-invocable: true
 argument-hint: "[developer-facing feature, API, CLI, SDK, docs plan, or tool proposal]"
 ---

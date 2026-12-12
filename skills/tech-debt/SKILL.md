@@ -1,6 +1,6 @@
 ---
 name: tech-debt
-description: Systematic technical-debt inventory with an operational cost model. Use when reviewing a codebase, directory, subsystem, or backlog to quantify recurring cost, incident likelihood, blast radius, remediation effort, dependency order, and disasters waiting to happen instead of producing a vague cleanup list.
+description: Inventory technical debt and its cost. Use when prioritizing recurring maintenance burdens, risky design shortcuts, or remediation across a backlog.
 user-invocable: true
 argument-hint: "[codebase, directory, or specific area]"
 ---

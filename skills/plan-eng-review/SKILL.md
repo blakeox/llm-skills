@@ -1,6 +1,6 @@
 ---
 name: plan-eng-review
-description: Engineering plan review before code is written. Use when stress-testing a feature plan, architecture proposal, migration design, data flow, system boundary, failure model, rollout sequence, or rollback strategy and when the plan needs concrete diagrams, missing decisions, and measurable gates.
+description: Review an engineering plan before implementation. Use when assessing architecture, boundaries, failure modes, rollout order, or verification gates.
 user-invocable: true
 argument-hint: "[plan, feature, or architecture to review]"
 ---

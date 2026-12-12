@@ -1,6 +1,6 @@
 ---
 name: a11y-audit
-description: Zero-assumption accessibility audit against WCAG 2.2 AA or higher. Use when reviewing a page, component, workflow, or full application for keyboard access, screen-reader behavior, semantic HTML, contrast, motion, focus, or other barriers that exclude users.
+description: Audit accessibility against WCAG 2.2 AA. Use when checking keyboard access, focus, screen-reader semantics, contrast, motion, or other barriers.
 user-invocable: true
 argument-hint: "[page, component, flow, or 'full app']"
 ---
